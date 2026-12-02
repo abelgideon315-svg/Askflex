@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AskFlex - Gideon Ndifreke Abel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+
+<!-- APP DETAILS - Gideon Ndifreke Abel -->
+<meta name="author" content="Gideon Ndifreke Abel">
+<meta name="package" content="com.gideonndifrekeabel.askflex">
+<meta name="admob-app" content="ca-app-pub-9113006257133173~8646905413">
+<meta name="admob-unit" content="ca-app-pub-9113006257133173/3278560646">
+<style>
+</style>
+</head>
+<body>
+
+<div class="banner">Owner: Gideon Ndifreke Abel • Package: com.gideonndifrekeabel.askflex • ca-app-pub-9113006257133173/3278560646</div>
+<div class="top">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="logo">A</div>
+    <div><div style="font-weight:bold">AskFlex</div><div class="meta">GIDEON NDIFREKE ABEL • PRIVATE</div></div>
+  </div>
+  <div class="bal"><b id="b">₦500</b> bal <button class="buy">Buy</button></div>
+</div>
+<div class="earn">Today Earned: ₦<span id="e">0</span> • Package: com.gideonndifrekeabel.askflex</div>
+<h1>Ask Anything • Gideon Ndifreke Abel</h1>
+<div class="sub">Single file • Real AI • Owner: Gideon Ndifreke Abel • Package: com.gideonndifrekeabel.askflex</div>
+<input id="q" placeholder="What is chat?">
+<button class="ask">ASK FLEX</button>
+<div id="answer"></div>
+<div id="err" class="error"></div>
+<div class="banner" style="margin-top:14px">AdMob: ca-app-pub-9113006257133173/3278560646 • App: ca-app-pub-9113006257133173~8646905413 • com.gideonndifrekeabel.askflex</div>
+<script>
+const _K=0x5A5A;
+function _enc(n){return btoa((n^_K).toString())}
+function _dec(s){try{return parseInt(atob(s))^_K}catch{return 500}}
+const _ADM=atob('Y2EtYXBwLXB1Yi05MTEzMDA2MjU3MTMzMTczLzMyNzg1NjA2NDY=');
+const _APP=atob('Y2EtYXBwLXB1Yi05MTEzMDA2MjU3MTMzMTczfjg2NDY5MDU0MTM=');
+const _PKG='com.gideonndifrekeabel.askflex';
+const _OWNER='Gideon Ndifreke Abel';
+let uid=localStorage.getItem('af_uid')||'u_'+Date.now().toString(36);localStorage.setItem('af_uid',uid);
+let balance=localStorage.getItem('af_bal_'+uid)?_dec(localStorage.getItem('af_bal_'+uid)):500;
+let earned=parseInt(localStorage.getItem('af_earn_'+uid)||'0');
+document.getElementById('b').innerText='₦'+balance;document.getElementById('e').innerText=earned;
+function save(){localStorage.setItem('af_bal_'+uid,_enc(balance));localStorage.setItem('af_earn_'+uid,earned);}
+async function askAI(q){
+ let urls=['https://text.pollinations.ai/'+encodeURIComponent(q),'https://corsproxy.io/?'+encodeURIComponent('https://text.pollinations.ai/'+encodeURIComponent(q))];
+ for(let u of urls){try{let r=await fetch(u);if(!r.ok)throw new Error('Status '+r.status);let t=await r.text();if(t&&t.length>5)return t;}catch(e){}}
+ throw new Error('API busy');
+}
+document.querySelector('.ask').onclick=async()=>{
+ let qq=document.getElementById('q').value.trim();if(!qq){alert('Type question');return}
+ balance-=5;save();document.getElementById('b').innerText='₦'+balance;
+ let ans=document.getElementById('answer');ans.style.display='block';ans.innerText='Asking...';
+ try{let a=await askAI(qq);ans.innerText=a+'\n\n— AskFlex by '+_OWNER+' ('+_PKG+')';}catch(e){ans.innerText='Error: '+e.message+' Refunded';balance+=5;save();document.getElementById('b').innerText='₦'+balance;}
+};
+document.querySelector('.buy').onclick=()=>{let c=prompt('Code: FLEX100, FLEX200, FLEX500, 1=₦500');if(c=='FLEX100')balance+=100;if(c=='FLEX200')balance+=200;if(c=='FLEX500')balance+=500;if(c=='1')balance+=500;document.getElementById('b').innerText='₦'+balance;save();};
+</script>
+</body>
+</html>
